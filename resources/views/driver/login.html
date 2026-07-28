@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrivePro Driver - Login</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <div class="login-container">
+            <div class="login-card">
+                <!-- Logo and Header -->
+                <div class="login-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h1 class="login-title">DrivePro Driver</h1>
+                        <p class="login-subtitle">Professional Driver Platform</p>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="login-content">
+                    <!-- Phone Step -->
+                    <div id="phoneStep" class="auth-step active">
+                        <div class="input-group">
+                            <label for="phoneInput">Phone Number</label>
+                            <div class="phone-input-wrapper">
+                                <i class="fas fa-phone phone-icon"></i>
+                                <input type="tel" id="phoneInput" placeholder="+91 98765 43210" maxlength="15">
+                            </div>
+                        </div>
+                        <button onclick="sendOTP()" class="btn-primary">Send OTP</button>
+                    </div>
+
+                    <!-- OTP Step -->
+                    <div id="otpStep" class="auth-step">
+                        <div class="input-group">
+                            <label for="otpInput">Verification Code</label>
+                            <input type="text" id="otpInput" placeholder="Enter 6-digit OTP" maxlength="6" class="otp-input">
+                            <p class="sent-phone-text">Code sent to <span id="sentPhone"></span></p>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button onclick="verifyOTP()" class="btn-primary">Verify & Login</button>
+                            <button onclick="changePhone()" class="btn-secondary">Change Phone Number</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

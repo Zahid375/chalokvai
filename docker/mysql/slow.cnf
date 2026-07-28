@@ -1,0 +1,11 @@
+[mysqld]
+# Enable slow query log for diagnostics (adjust long_query_time as needed)
+slow_query_log = ON
+slow_query_log_file = /var/lib/mysql/slow.log
+long_query_time = 0.5
+log_output = FILE
+# Log queries that don't use indexes (helpful to find missing indexes)
+log_queries_not_using_indexes = ON
+
+# Keep the file small in dev; rotation handled by container host in production.
+

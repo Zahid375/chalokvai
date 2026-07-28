@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Firebase Debug</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+
+<body>
+    <h1>Firebase Debug</h1>
+    <div id="status">Initializing...</div>
+    <button onclick="getToken()">Get Token</button>
+    <pre id="log" style="background:#f0f0f0;padding:10px;"></pre>
+
+    <!-- Use the exact versions from your app -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyD8OFb38bhLUex48-quG0fmkFBpo69IBYM",
+            authDomain: "godriver-fa27d.firebaseapp.com",
+            projectId: "godriver-fa27d",
+            storageBucket: "godriver-fa27d.firebasestorage.app",
+            messagingSenderId: "416430139182",
+            appId: "1:416430139182:web:e668ff1ac85afa7dd4fcbf",
+            measurementId: "G-WG8JCNZYRR"
+        };
+
+        // This is the VAPID key retrieved from your diagnostics
+        const vapidKey = "BK3eP2FOnVBEvbOVzkCFtEifHa17epp5gKA8GMY2xzwfnbyCm9mA33wH-JFmwXIQdYWXjZjuAdJ0KJs6Pv45y8A";
+
+        function log(msg) {
+            document.getElementById('log').innerText += msg + "\n";
+            console.log(msg);
+        }
+
+        try {
+            log("Using API Key: " + firebaseConfig.apiKey);
+            log("Using Project ID: " + firebaseConfig.projectId);
+            firebase.initializeApp(firebaseConfig);
+            log("Firebase initialized");
+
+            // Explicitly register service worker to debug registration errors
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./firebase-messaging-sw.js')
+                    .then((registration) => {
+                        log('Service Worker registered with scope: ' + registration.scope);
+                    }).catch((err) => {
+                        log('Service Worker registration failed: ' + err);
+                        console.error(err);
+                    });
+            }
+
+            const messaging = firebase.messaging();
+
+            async function getToken() {
+                log("Requesting permission...");
+                try {
+                    const perm = await Notification.requestPermission();
+                    log("Permission: " + perm);
+                    if (perm !== 'granted') return;
+
+                    log("Getting token with VAPID: " + vapidKey);
+                    const token = await messaging.getToken({
+                        vapidKey: vapidKey
+                    });
+                    log("Token received: " + token.substring(0, 20) + "...");
+                } catch (e) {
+                    log("Error: " + e.message);
+                    log("Full Error: " + JSON.stringify(e));
+                    console.error(e);
+                }
+            }
+            window.getToken = getToken;
+            document.getElementById('status').innerText = "Ready. Click Get Token.";
+
+        } catch (e) {
+            log("Init Error: " + e.message);
+        }
+    </script>
+</body>
+
+</html>
